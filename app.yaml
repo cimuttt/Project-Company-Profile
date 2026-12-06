@@ -1,0 +1,12 @@
+kind: wasmer.io/App.v0
+
+# Folder upload gambar disimpan di volume permanen,
+# supaya foto tidak hilang dan bisa dilihat dari semua pengunjung.
+volumes:
+  - name: uploads
+    mount: /app/public/uploads
+
+# Jalankan aplikasi di satu region yang sama dengan database & volume.
+locality:
+  regions:
+    - fr-roub1
