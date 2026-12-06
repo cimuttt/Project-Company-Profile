@@ -1,0 +1,183 @@
+// Warna brand PUNDI (override variabel Bootstrap sebelum import)
+$primary: #0b4f6c;
+$secondary: #5c6b73;
+$success: #2e8b57;
+$warning: #f2a541;
+$font-family-sans-serif: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+$border-radius: .6rem;
+
+// Bootstrap dari node_modules (bukan CDN)
+@import "bootstrap/scss/bootstrap";
+
+body {
+    background-color: #f5f7f9;
+}
+
+.navbar-brand span {
+    color: $warning;
+}
+
+.hero {
+    background: linear-gradient(135deg, #0b4f6c 0%, #01303f 100%);
+    color: #fff;
+    padding: 5rem 0 4rem;
+}
+
+.hero .lead {
+    color: rgba(255, 255, 255, .8);
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.service-card {
+    border: 0;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .1) !important;
+    }
+
+    .card-img-top {
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+}
+
+.sector-badge {
+    background-color: rgba($primary, .1);
+    color: $primary;
+    font-weight: 600;
+}
+
+.stat {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: $warning;
+}
+
+.detail-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+footer {
+    background-color: #01303f;
+    color: rgba(255, 255, 255, .75);
+
+    a {
+        color: rgba(255, 255, 255, .75);
+        text-decoration: none;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+}
+
+/* ==========================================================
+   Halaman publik tambahan: berita & galeri
+   ========================================================== */
+.article-card .card-img-top,
+.gallery-thumb {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.article-content {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+/* ==========================================================
+   Halaman administrator
+   ========================================================== */
+.admin-body {
+    background-color: #eef2f5;
+}
+
+.admin-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #0b4f6c 0%, #01303f 100%);
+    min-height: 100vh;
+
+    .nav-link {
+        color: rgba(255, 255, 255, .75);
+        border-radius: .5rem;
+        padding: .6rem .9rem;
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+
+        &:hover {
+            color: #fff;
+            background-color: rgba(255, 255, 255, .08);
+        }
+
+        &.active {
+            color: #01303f;
+            background-color: $warning;
+            font-weight: 600;
+        }
+    }
+
+    .sidebar-heading {
+        color: rgba(255, 255, 255, .45);
+        font-size: .7rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        padding: 1rem .9rem .4rem;
+    }
+}
+
+.admin-main {
+    min-width: 0;
+}
+
+.stat-card {
+    border: 0;
+    border-left: 4px solid $primary;
+
+    .stat-icon {
+        width: 3rem;
+        height: 3rem;
+        display: grid;
+        place-items: center;
+        border-radius: .75rem;
+        font-size: 1.4rem;
+    }
+}
+
+.table-thumb {
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: .35rem;
+}
+
+.form-preview {
+    max-height: 180px;
+    object-fit: cover;
+}
+
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b4f6c 0%, #01303f 100%);
+}
+
+@include media-breakpoint-down(lg) {
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+}
